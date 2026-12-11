@@ -110,7 +110,7 @@
       </div>
 
       <h5 class="mt-3">Limite excedido</h5>
-      <p>
+      <p class="mt-n4">
         Quando o limite é ultrapassado, a API responde com
         <strong>429 Too Many Requests</strong>:
       </p>
@@ -120,10 +120,10 @@
       ></app-code-viewer>
       <p>
         A resposta traz o cabeçalho
-        <code>Retry-After-external-api</code>, que informa em quantos segundos
-        o endpoint volta a aceitar requisições. O bloqueio dura 1 minuto a
-        partir da primeira requisição recusada. Tentar de novo durante esse
-        tempo não estende o bloqueio, mas a requisição também é recusada.
+        <code>Retry-After-external-api</code>, que informa em quantos segundos o
+        endpoint volta a aceitar requisições. O bloqueio dura 1 minuto a partir
+        da primeira requisição recusada. Tentar de novo durante esse tempo não
+        estende o bloqueio, mas a requisição também é recusada.
       </p>
 
       <h5 class="mt-3">Boas práticas</h5>
@@ -138,7 +138,9 @@
         </li>
       </ul>
 
-      <p class="mt-4">
+      <h4 class="mt-4">Documentação Adicional</h4>
+
+      <p>
         A documentação detalhada da API está disponível
         <a href="https://documenter.getpostman.com/view/44879535/2sB2jAbTrK">
           neste link</a
