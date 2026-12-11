@@ -9,6 +9,15 @@ import { AppComponent } from '../../shared/views/extendable/app-component';
   templateUrl: 'about.component.html'
 })
 export class AboutComponent extends AppComponent {
+  rateLimitExceededResponse = JSON.stringify(
+    {
+      statusCode: 429,
+      error: 'Limite de requisições excedido para o período de tempo.',
+    },
+    null,
+    2,
+  );
+
   constructor(
     protected alertService: AlertService,
     protected dialogService: DialogService,

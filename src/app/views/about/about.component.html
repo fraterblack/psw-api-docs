@@ -40,7 +40,105 @@
         <strong>ATENÇÃO</strong> Esteja ciente que o uso indevido desta API pode
         acarretar na inativação do token de autenticação.
       </p>
+
+      <h4 class="mt-4">Limites de requisições</h4>
       <p>
+        Para manter a estabilidade da API, cada licença pode fazer um número
+        limitado de requisições por minuto.
+      </p>
+      <div style="overflow-x: auto">
+        <table class="data-table mb-3">
+          <thead>
+            <tr>
+              <th>Tipo de endpoint</th>
+              <th>Limite</th>
+              <th>Janela</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Relatórios (<code>external/v1/report/*</code>)</td>
+              <td>3 requisições</td>
+              <td>1 minuto</td>
+            </tr>
+            <tr>
+              <td>Consulta (demais endpoints)</td>
+              <td>15 requisições</td>
+              <td>1 minuto</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h5 class="mt-3">Regras de contagem</h5>
+      <ul>
+        <li>
+          <strong>Por licença:</strong> todas as integrações que usam
+          credenciais da mesma licença dividem o mesmo limite.
+        </li>
+        <li>
+          <strong>Janela:</strong> o minuto começa a contar na primeira
+          requisição. Quando ele termina, o contador volta a zero.
+        </li>
+      </ul>
+
+      <h5 class="mt-3">Cabeçalhos de resposta</h5>
+      <p>As respostas aceitas trazem o estado do limite do endpoint chamado:</p>
+      <div style="overflow-x: auto">
+        <table class="data-table mb-3">
+          <thead>
+            <tr>
+              <th>Cabeçalho</th>
+              <th>Descrição</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>X-RateLimit-Limit-external-api</code></td>
+              <td>Limite de requisições da janela</td>
+            </tr>
+            <tr>
+              <td><code>X-RateLimit-Remaining-external-api</code></td>
+              <td>Requisições que ainda restam na janela atual</td>
+            </tr>
+            <tr>
+              <td><code>X-RateLimit-Reset-external-api</code></td>
+              <td>Segundos até a janela recomeçar</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h5 class="mt-3">Limite excedido</h5>
+      <p>
+        Quando o limite é ultrapassado, a API responde com
+        <strong>429 Too Many Requests</strong>:
+      </p>
+      <app-code-viewer
+        language="json"
+        [code]="rateLimitExceededResponse"
+      ></app-code-viewer>
+      <p>
+        A resposta traz o cabeçalho
+        <code>Retry-After-external-api</code>, que informa em quantos segundos
+        o endpoint volta a aceitar requisições. O bloqueio dura 1 minuto a
+        partir da primeira requisição recusada. Tentar de novo durante esse
+        tempo não estende o bloqueio, mas a requisição também é recusada.
+      </p>
+
+      <h5 class="mt-3">Boas práticas</h5>
+      <ul>
+        <li>
+          Use <code>X-RateLimit-Remaining-external-api</code> para espaçar as
+          chamadas antes de chegar ao limite.
+        </li>
+        <li>
+          Ao receber 429, espere o tempo indicado em
+          <code>Retry-After-external-api</code> antes de tentar de novo.
+        </li>
+      </ul>
+
+      <p class="mt-4">
         A documentação detalhada da API está disponível
         <a href="https://documenter.getpostman.com/view/44879535/2sB2jAbTrK">
           neste link</a
